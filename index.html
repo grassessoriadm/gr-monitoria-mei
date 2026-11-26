@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#800d35">
+  <title>GR Monitoria MEI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img src="assets/logo-gr.png" class="login-logo" alt="GR Serviços Extrajudiciais & Registro de Marcas">
+      <p class="eyebrow">MONITORAMENTO MENSAL MEI</p>
+      <h1>Acesso administrativo</h1>
+      <p class="muted">Ambiente exclusivo da GR Assessoria.</p>
+      <form id="loginForm">
+        <label>E-mail<input id="loginEmail" type="email" placeholder="Seu e-mail administrativo" required></label>
+        <label>Senha<input id="loginPassword" type="password" placeholder="Sua senha cadastrada no Supabase" required></label>
+        <button class="btn primary full" type="submit">Entrar no sistema</button>
+      </form>
+      <small class="muted">Acesso protegido por autenticação Supabase. O cadastro de usuários é feito exclusivamente pela administradora no painel do Supabase.</small>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/logo-gr.png" alt="Logo GR">
+        <div><strong>GR Monitoria MEI</strong><small>Gestão administrativa</small></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-item" data-view="clients">♙ <span>Clientes</span></button>
+        <button class="nav-item" data-view="monitoring">☑ <span>Monitoria mensal</span></button>
+        <button class="nav-item" data-view="revenue">▤ <span>Faturamento</span></button>
+        <button class="nav-item" data-view="guides">▣ <span>Guias e parcelamentos</span></button>
+        <button class="nav-item" data-view="reports">▧ <span>Relatórios</span></button>
+        <button class="nav-item" data-view="settings">⚙ <span>Configurações</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Ambiente administrativo</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">GR ASSESSORIA</span><strong id="pageTitle">Dashboard</strong></div>
+        <div class="top-actions"><span id="competenceLabel" class="pill">Competência</span><button class="btn light" id="logoutBtn">Sair</button></div>
+      </header>
+      <div id="viewRoot" class="content"></div>
+      <footer>GR Assessoria · Serviços Extrajudiciais & Registro de Marcas</footer>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-init.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
